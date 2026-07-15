@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<NgsMetaData version="1">
+	<Sender name="your name" affiliation="your institute" email="your email"/>
+	<Project name="project name you get from IMGAG"/>
+	<Sample id="mother0001" type="DNA" tissue="blood" is_tumor="0" is_ffpe="0" sequencing_platform="Illumina" sequencing_type="srWGS" sequencer="NovaSeqXPlus" kit="Illumina TruSeq DNA PCR-Free" adapter1_p5="AGATCGGAAGAGCACACGTCTGAACTCCAGTCAC" adapter2_p7="AGATCGGAAGAGCGTCGTGTAGGGAAAGAGTGT">
+		<PatientInfo gender="female" disease_group="Developmental anomalies" disease_status="Unaffected"/>
+		<File type="FASTQ.GZ" name="mother0001_R1.fastq.gz"/>
+		<File type="FASTQ.GZ" name="mother0001_R2.fastq.gz"/>
+	</Sample>
+	<Sample id="index0001" type="DNA" tissue="blood" is_tumor="0" is_ffpe="0" sequencing_platform="Illumina" sequencing_type="srWGS" sequencer="NovaSeqXPlus" kit="Illumina TruSeq DNA PCR-Free" adapter1_p5="AGATCGGAAGAGCACACGTCTGAACTCCAGTCAC" adapter2_p7="AGATCGGAAGAGCGTCGTGTAGGGAAAGAGTGT">
+		<PatientInfo gender="male" disease_group="Developmental anomalies" disease_status="Affected" yob="2025">
+			<HPO id="HP:0001263"/>
+			<!-- global developmental delay -->
+		</PatientInfo>
+		<File type="FASTQ.GZ" name="index0001_R1.fastq.gz"/>
+		<File type="FASTQ.GZ" name="index0001_R2.fastq.gz"/>
+		<Relation relation="child of" sample_id="mother0001"/>
+	</Sample>
+</NgsMetaData>

@@ -1,0 +1,354 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Mit XMLSpy v2022 rel. 2 (x64) (http://www.altova.com) von Marc Sturm (Universitätsklinikum Tübingen) bearbeitet -->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:vc="http://www.w3.org/2007/XMLSchema-versioning" elementFormDefault="qualified" attributeFormDefault="unqualified" vc:minVersion="1.1">
+	<xs:element name="NgsMetaData">
+		<xs:annotation>
+			<xs:documentation>meta data for NGS data transfer to IMGAG at University Hospital Tübingen</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element name="Sender">
+					<xs:annotation>
+						<xs:documentation>Who is submitting the data?</xs:documentation>
+					</xs:annotation>
+					<xs:complexType>
+						<xs:attribute name="name" use="required">
+							<xs:annotation>
+								<xs:documentation>sender name</xs:documentation>
+							</xs:annotation>
+							<xs:simpleType>
+								<xs:restriction base="xs:string">
+									<xs:minLength value="6"/>
+								</xs:restriction>
+							</xs:simpleType>
+						</xs:attribute>
+						<xs:attribute name="affiliation" use="required">
+							<xs:annotation>
+								<xs:documentation>company, iinstitute, unniversity</xs:documentation>
+							</xs:annotation>
+							<xs:simpleType>
+								<xs:restriction base="xs:string">
+									<xs:minLength value="6"/>
+								</xs:restriction>
+							</xs:simpleType>
+						</xs:attribute>
+						<xs:attribute name="email" use="required">
+							<xs:annotation>
+								<xs:documentation>email adress of the sender</xs:documentation>
+							</xs:annotation>
+							<xs:simpleType>
+								<xs:restriction base="xs:string">
+									<xs:minLength value="6"/>
+								</xs:restriction>
+							</xs:simpleType>
+						</xs:attribute>
+					</xs:complexType>
+				</xs:element>
+				<xs:element name="Project">
+					<xs:annotation>
+						<xs:documentation>The project the data belongs to.</xs:documentation>
+					</xs:annotation>
+					<xs:complexType>
+						<xs:attribute name="name" use="required">
+							<xs:annotation>
+								<xs:documentation>Project name. Ask your contact persion at IMGAG for the prject name.</xs:documentation>
+							</xs:annotation>
+							<xs:simpleType>
+								<xs:restriction base="xs:string">
+									<xs:minLength value="6"/>
+								</xs:restriction>
+							</xs:simpleType>
+						</xs:attribute>
+					</xs:complexType>
+				</xs:element>
+				<xs:element name="Sample" maxOccurs="unbounded">
+					<xs:annotation>
+						<xs:documentation>Samples that are submitted. A sample corresponds to a sequencing library.</xs:documentation>
+					</xs:annotation>
+					<xs:complexType>
+						<xs:sequence>
+							<xs:element name="PatientInfo">
+								<xs:annotation>
+									<xs:documentation>Patient information</xs:documentation>
+								</xs:annotation>
+								<xs:complexType>
+									<xs:sequence>
+										<xs:element name="HPO" minOccurs="0" maxOccurs="unbounded">
+											<xs:annotation>
+												<xs:documentation>Phenotye information. If affected, you have to provide at least one HPO term!</xs:documentation>
+											</xs:annotation>
+											<xs:complexType>
+												<xs:attribute name="id" use="required">
+													<xs:annotation>
+														<xs:documentation>HPO id, e.g. 'HP:0001251' for Ataxia</xs:documentation>
+													</xs:annotation>
+													<xs:simpleType>
+														<xs:restriction base="xs:string">
+															<xs:minLength value="4"/>
+														</xs:restriction>
+													</xs:simpleType>
+												</xs:attribute>
+											</xs:complexType>
+										</xs:element>
+									</xs:sequence>
+									<xs:attribute name="gender" use="required">
+										<xs:annotation>
+											<xs:documentation>gender of the patient</xs:documentation>
+										</xs:annotation>
+										<xs:simpleType>
+											<xs:restriction base="xs:string">
+												<xs:enumeration value="male"/>
+												<xs:enumeration value="female"/>
+												<xs:enumeration value="n/a"/>
+											</xs:restriction>
+										</xs:simpleType>
+									</xs:attribute>
+									<xs:attribute name="disease_group" use="required">
+										<xs:annotation>
+											<xs:documentation>disease group (of the family)</xs:documentation>
+										</xs:annotation>
+										<xs:simpleType>
+											<xs:restriction base="xs:string">
+												<xs:enumeration value="Neoplasms"/>
+												<xs:enumeration value="Diseases of the blood or blood-forming organs"/>
+												<xs:enumeration value="Diseases of the immune system"/>
+												<xs:enumeration value="Endocrine, nutritional or metabolic diseases"/>
+												<xs:enumeration value="Mental, behavioural or neurodevelopmental disorders"/>
+												<xs:enumeration value="Sleep-wake disorders"/>
+												<xs:enumeration value="Diseases of the nervous system"/>
+												<xs:enumeration value="Diseases of the visual system"/>
+												<xs:enumeration value="Diseases of the ear or mastoid process"/>
+												<xs:enumeration value="Diseases of the circulatory system"/>
+												<xs:enumeration value="Diseases of the respiratory system"/>
+												<xs:enumeration value="Diseases of the digestive system"/>
+												<xs:enumeration value="Diseases of the skin"/>
+												<xs:enumeration value="Diseases of the musculoskeletal system or connective tissue"/>
+												<xs:enumeration value="Diseases of the genitourinary system"/>
+												<xs:enumeration value="Developmental anomalies"/>
+												<xs:enumeration value="Other diseases"/>
+												<xs:enumeration value="n/a"/>
+											</xs:restriction>
+										</xs:simpleType>
+									</xs:attribute>
+									<xs:attribute name="disease_status" use="required">
+										<xs:annotation>
+											<xs:documentation>affected status of the patient</xs:documentation>
+										</xs:annotation>
+										<xs:simpleType>
+											<xs:restriction base="xs:string">
+												<xs:enumeration value="Affected"/>
+												<xs:enumeration value="Unaffected"/>
+												<xs:enumeration value="Unclear"/>
+												<xs:enumeration value="n/a"/>
+											</xs:restriction>
+										</xs:simpleType>
+									</xs:attribute>
+									<xs:attribute name="yob">
+										<xs:annotation>
+											<xs:documentation>year of birth</xs:documentation>
+										</xs:annotation>
+										<xs:simpleType>
+											<xs:restriction base="xs:int"/>
+										</xs:simpleType>
+									</xs:attribute>
+								</xs:complexType>
+							</xs:element>
+							<xs:element name="File" maxOccurs="unbounded">
+								<xs:annotation>
+									<xs:documentation>Files that will be uploaded: For short-read this is one or two FASTQ.GZ files. For long-read this is a BAM. For WES, also upload a target region BED file based on HG38 coordinates.</xs:documentation>
+								</xs:annotation>
+								<xs:complexType>
+									<xs:attribute name="name" use="required">
+										<xs:annotation>
+											<xs:documentation>Name of the file that will be uploaded. To make name clashes unlikely, it should be prefixed with the sample ID.</xs:documentation>
+										</xs:annotation>
+										<xs:simpleType>
+											<xs:restriction base="xs:string">
+												<xs:minLength value="6"/>
+											</xs:restriction>
+										</xs:simpleType>
+									</xs:attribute>
+									<xs:attribute name="type" use="required">
+										<xs:annotation>
+											<xs:documentation>File type.</xs:documentation>
+										</xs:annotation>
+										<xs:simpleType>
+											<xs:restriction base="xs:string">
+												<xs:enumeration value="FASTQ.GZ"/>
+												<xs:enumeration value="BAM"/>
+												<xs:enumeration value="BED"/>
+											</xs:restriction>
+										</xs:simpleType>
+									</xs:attribute>
+								</xs:complexType>
+							</xs:element>
+							<xs:element name="Relation" minOccurs="0" maxOccurs="unbounded">
+								<xs:annotation>
+									<xs:documentation>Sample relation to other samples in this file.</xs:documentation>
+								</xs:annotation>
+								<xs:complexType>
+									<xs:attribute name="relation" use="required">
+										<xs:annotation>
+											<xs:documentation>relation of this sample to the sample provided in 'sample_id'</xs:documentation>
+										</xs:annotation>
+										<xs:simpleType>
+											<xs:restriction base="xs:string">
+												<xs:enumeration value="sibling of"/>
+												<xs:enumeration value="child of"/>
+												<xs:enumeration value="normal sample of tumor"/>
+											</xs:restriction>
+										</xs:simpleType>
+									</xs:attribute>
+									<xs:attribute name="sample_id" use="required">
+										<xs:annotation>
+											<xs:documentation>A sample ID present in this file.</xs:documentation>
+										</xs:annotation>
+										<xs:simpleType>
+											<xs:restriction base="xs:string">
+												<xs:minLength value="6"/>
+											</xs:restriction>
+										</xs:simpleType>
+									</xs:attribute>
+								</xs:complexType>
+							</xs:element>
+						</xs:sequence>
+						<xs:attribute name="id" use="required">
+							<xs:annotation>
+								<xs:documentation>sample identifier</xs:documentation>
+							</xs:annotation>
+							<xs:simpleType>
+								<xs:restriction base="xs:string">
+									<xs:minLength value="6"/>
+								</xs:restriction>
+							</xs:simpleType>
+						</xs:attribute>
+						<xs:attribute name="type" use="required">
+							<xs:annotation>
+								<xs:documentation>sample molecule type</xs:documentation>
+							</xs:annotation>
+							<xs:simpleType>
+								<xs:restriction base="xs:string">
+									<xs:enumeration value="DNA"/>
+									<xs:enumeration value="RNA"/>
+									<xs:enumeration value="cfDNA"/>
+								</xs:restriction>
+							</xs:simpleType>
+						</xs:attribute>
+						<xs:attribute name="tissue" use="required">
+							<xs:annotation>
+								<xs:documentation>tissue the sample was taken from</xs:documentation>
+							</xs:annotation>
+							<xs:simpleType>
+								<xs:restriction base="xs:string">
+									<xs:enumeration value="blood"/>
+									<xs:enumeration value="buccal mucosa"/>
+									<xs:enumeration value="fibroblast"/>
+									<xs:enumeration value="skin"/>
+									<xs:enumeration value="muscle"/>
+									<xs:enumeration value="n/a"/>
+								</xs:restriction>
+							</xs:simpleType>
+						</xs:attribute>
+						<xs:attribute name="is_tumor" type="xs:boolean" use="required">
+							<xs:annotation>
+								<xs:documentation>Is tumor sample?</xs:documentation>
+							</xs:annotation>
+						</xs:attribute>
+						<xs:attribute name="is_ffpe" type="xs:boolean" use="required">
+							<xs:annotation>
+								<xs:documentation>I FFPE sample?</xs:documentation>
+							</xs:annotation>
+						</xs:attribute>
+						<xs:attribute name="sequencing_platform" use="required">
+							<xs:annotation>
+								<xs:documentation>sequencing platform</xs:documentation>
+							</xs:annotation>
+							<xs:simpleType>
+								<xs:restriction base="xs:string">
+									<xs:enumeration value="Illumina"/>
+									<xs:enumeration value="MGI"/>
+									<xs:enumeration value="ONT"/>
+									<xs:enumeration value="PacBio"/>
+									<xs:enumeration value="Roche"/>
+								</xs:restriction>
+							</xs:simpleType>
+						</xs:attribute>
+						<xs:attribute name="sequencing_type" use="required">
+							<xs:annotation>
+								<xs:documentation>sequencing type</xs:documentation>
+							</xs:annotation>
+							<xs:simpleType>
+								<xs:restriction base="xs:string">
+									<xs:enumeration value="srWES"/>
+									<xs:enumeration value="srWGS"/>
+									<xs:enumeration value="lrWGS"/>
+									<xs:enumeration value="srRNA"/>
+									<xs:enumeration value="lrRNA"/>
+								</xs:restriction>
+							</xs:simpleType>
+						</xs:attribute>
+						<xs:attribute name="sequencer" use="required">
+							<xs:annotation>
+								<xs:documentation>sequencer used</xs:documentation>
+							</xs:annotation>
+							<xs:simpleType>
+								<xs:restriction base="xs:string">
+									<xs:enumeration value="NextSeq500"/>
+									<xs:enumeration value="NovaSeq5000"/>
+									<xs:enumeration value="NovaSeq6000"/>
+									<xs:enumeration value="MGI-2000"/>
+									<xs:enumeration value="SequelII"/>
+									<xs:enumeration value="PromethION"/>
+									<xs:enumeration value="NovaSeqXPlus"/>
+									<xs:enumeration value="Revio"/>
+									<xs:enumeration value="DNBSEQ-T7"/>
+									<xs:enumeration value="AXELIOS 1"/>
+								</xs:restriction>
+							</xs:simpleType>
+						</xs:attribute>
+						<xs:attribute name="kit" use="required">
+							<xs:annotation>
+								<xs:documentation>enrichment/sequencint kit name used for library prep</xs:documentation>
+							</xs:annotation>
+							<xs:simpleType>
+								<xs:restriction base="xs:string">
+									<xs:minLength value="4"/>
+								</xs:restriction>
+							</xs:simpleType>
+						</xs:attribute>
+						<xs:attribute name="adapter1_p5">
+							<xs:annotation>
+								<xs:documentation>P5 adapter (for Illumina/MGI only)</xs:documentation>
+							</xs:annotation>
+							<xs:simpleType>
+								<xs:restriction base="xs:string">
+									<xs:minLength value="6"/>
+								</xs:restriction>
+							</xs:simpleType>
+						</xs:attribute>
+						<xs:attribute name="adapter2_p7">
+							<xs:annotation>
+								<xs:documentation>P7 adapter (for Illumina/MGI only)</xs:documentation>
+							</xs:annotation>
+							<xs:simpleType>
+								<xs:restriction base="xs:string">
+									<xs:minLength value="6"/>
+								</xs:restriction>
+							</xs:simpleType>
+						</xs:attribute>
+					</xs:complexType>
+				</xs:element>
+			</xs:sequence>
+			<xs:attribute name="version" use="required">
+				<xs:annotation>
+					<xs:documentation>Version of this meta data XML</xs:documentation>
+				</xs:annotation>
+				<xs:simpleType>
+					<xs:restriction base="xs:string">
+						<xs:enumeration value="1"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:attribute>
+		</xs:complexType>
+	</xs:element>
+</xs:schema>

@@ -153,9 +153,9 @@
 									</xs:attribute>
 								</xs:complexType>
 							</xs:element>
-							<xs:element name="File" maxOccurs="unbounded">
+							<xs:element name="File">
 								<xs:annotation>
-									<xs:documentation>Files that will be uploaded: For short-read this is one or two FASTQ.GZ files. For long-read this is a BAM. For WES, also upload a target region BED file based on HG38 coordinates.</xs:documentation>
+									<xs:documentation>BAM file that will be uploaded, usually a mapped or unmapped BAM file. For short-read data, you can convert FASTQ files to unmapped BAM with 'samtools import'.</xs:documentation>
 								</xs:annotation>
 								<xs:complexType>
 									<xs:attribute name="name" use="required">
@@ -174,9 +174,7 @@
 										</xs:annotation>
 										<xs:simpleType>
 											<xs:restriction base="xs:string">
-												<xs:enumeration value="FASTQ.GZ"/>
 												<xs:enumeration value="BAM"/>
-												<xs:enumeration value="BED"/>
 											</xs:restriction>
 										</xs:simpleType>
 									</xs:attribute>
@@ -279,11 +277,8 @@
 							</xs:annotation>
 							<xs:simpleType>
 								<xs:restriction base="xs:string">
-									<xs:enumeration value="srWES"/>
 									<xs:enumeration value="srWGS"/>
 									<xs:enumeration value="lrWGS"/>
-									<xs:enumeration value="srRNA"/>
-									<xs:enumeration value="lrRNA"/>
 								</xs:restriction>
 							</xs:simpleType>
 						</xs:attribute>
